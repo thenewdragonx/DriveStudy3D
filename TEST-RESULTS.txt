@@ -1,0 +1,1084 @@
+DriveStudy3D 0.9.0 — test report, 2026-12-23 (client date)
+GCC 14.2.0, Linux x86_64; direct compilation. CMake, Qt 6.11 and physical GPU/wheel not available.
+9 test binaries, 354 checks each in Release, UBSan and ASan.
+Flags: -std=c++20 -ffp-contract=off -Wall -Wextra -Wpedantic; Release -O2 -DNDEBUG; UBSan -O1 -g -fsanitize=undefined -fno-sanitize-recover=all; ASan -O1 -g -fsanitize=address -fno-omit-frame-pointer -fno-pie -no-pie.
+ASan run with ASAN_OPTIONS=detect_leaks=0: initial LeakSanitizer failed under ptrace. No ASan/UBSan diagnostics in final runs. Leak detection not validated.
+No compiler warnings in final runs.
+CUDA collision_cuda.cu, collision_batch.cpp byte-identical to 0.8.3. GPU fallback CPU branch tested; no CUDA SDK rebuild this turn.
+
+=== release ===
+--- ambient_test ---
+PASS six vehicles and pedestrian
+PASS vehicles advance
+PASS pedestrian crosses
+PASS cross vehicle waits at red
+PASS cross vehicle proceeds
+PASS vehicles stop at second intersection
+PASS NPC stop lines crossed only on green
+PASS 150 seconds without overlaps or curb penetration
+PASS deterministic reset
+PASS player traffic collision
+PASS collision rolls back player
+PASS pedestrian approach warning
+PASS green but occupied junction stays closed
+PASS junction released on later green
+PASS downstream obstruction prevents junction entry
+PASS broad phase skips remote actors
+PASS STOP waits despite completed stop when exit blocked
+PASS STOP proceeds after exit clears
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS pedestrian has entered road
+PASS pedestrian forced to stop by stationary obstruction
+PASS pedestrian conflict not mislabeled priority
+PASS pedestrian passes without false violation
+PASS priority vehicle forced to slow or stop
+PASS priority conflict not mislabeled pedestrian
+PASS priority road vehicle proceeds after removal
+PASS waiting at STOP does not impede priority vehicle
+PASS old exercises have no actors
+PASS right vehicle actually impeded
+PASS right event distinct
+PASS waiting before equal crossing no error
+PASS completion obstruction measured only on green
+PASS late car clears after obstruction removed
+PASS waiting on green allows completion without error
+--- batch_test ---
+PASS identical center
+PASS touching counts
+PASS separated
+PASS rotated overlap
+PASS rotated separation
+PASS SAT symmetry
+PASS CPU mode
+PASS auto small batch
+PASS auto large parity or fallback
+PASS forced CUDA parity or fallback
+GPU SKIPPED: CUDA backend not compiled
+PASS fallback diagnostic
+PASS reuse buffers or fallback
+PASS empty batch
+PASS default/zero threshold
+PASS valid threshold bounds
+PASS invalid thresholds
+PASS manual auto threshold
+PASS batch counters
+PASS fallback accounting
+PASS empty batch counter
+PASS reset counters
+PASS large multi-chunk parity or fallback
+PASS small tail after large batch
+--- camera_test ---
+PASS driver left seat
+PASS forward
+PASS world position rotation/elevation
+PASS world heading
+PASS look left
+PASS look right
+PASS look up
+PASS monitor horizontal FOV
+PASS vertical FOV
+PASS wide aspect
+PASS mirror origins
+PASS mirror directions
+PASS reflected views
+PASS mirror angle setting
+PASS mirror rotates with car
+PASS mirror layout separation
+PASS mirror rectangle bounds
+PASS mirror rectangle bounds
+PASS mirror rectangle bounds
+PASS small viewport
+PASS wheel rotation
+PASS invalid settings
+PASS invalid wheel input
+PASS chase mode
+24 checks passed
+--- render_batch_test ---
+PASS column-major matrix intact
+PASS RGB intact
+PASS GPU attribute layout
+PASS driver pass
+PASS side mirror / chase
+PASS center mirror
+PASS clear all groups
+PASS reuse instance storage
+PASS group isolation
+--- traffic_test ---
+PASS catalog size
+PASS sign lookup
+PASS unknown sign
+PASS catalog metadata
+PASS duplicate metadata rejected
+PASS duplicate sign rejected
+PASS incomplete catalog rejected
+PASS zone greater than city rejected
+PASS editable zone limit used by monitor
+PASS editable zone limit changes sign geometry
+PASS UTF8 BOM and CRLF
+PASS city spawn clear
+PASS flat city
+PASS parking ramp retained
+PASS intersection open
+PASS cross road curb gap
+PASS city curb collision
+PASS second intersection open
+PASS end boundary
+PASS six stop gates
+PASS twelve placed signs
+PASS road marking geometry
+PASS city speed
+PASS inside speed zone
+PASS opposite direction speed zone
+PASS exit speed zone
+PASS entry speed zone at vehicle center
+PASS all red initial
+PASS red yellow forbidden
+PASS green
+PASS yellow review
+PASS all-red changeover
+PASS cross green
+PASS periodic
+PASS no simultaneous permissive directions
+PASS nonfinite phase
+PASS exact speed limit
+PASS speeding recorded
+PASS speed episode deduplicated
+PASS new speeding episode
+PASS reset
+PASS main red crossing
+PASS red event deduplicated
+PASS red crossing after reapproach
+PASS red yellow crossing
+PASS green crossing permitted
+PASS yellow separate review
+PASS cross road red
+PASS cross road green
+PASS opposite direction gate
+PASS STOP missed
+PASS STOP obeyed
+PASS stop too far not counted
+PASS creeping not counted as stop
+PASS touching line is not crossing
+PASS stop at the edge then proceed
+PASS opposite STOP gate
+PASS off-gate outside lane
+PASS invalid steps ignored
+PASS bounded log retains counters
+PASS integrated route reaches boundary safely
+PASS integrated route logs actual vehicle violations
+PASS fixed-step traffic clock
+PASS pedestrian yield episode recorded once
+PASS priority evidence independent; brief gap deduplicated
+PASS new yield episodes after clear interval
+PASS rule references
+PASS reset clears yield latches
+PASS equal crossing open
+PASS curb retained outside equal crossing
+PASS equal crossing has no priority controls
+PASS new conflicts independently latched
+PASS new conflicts can recur after clearance
+PASS new rule references
+PASS legal entry not penalized on red exit
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+83 checks passed
+--- training_test ---
+PASS ten exercises
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS unknown exercise id
+PASS parallel body not fully within bounds
+PASS goal center distance
+PASS moving not stationary
+PASS hold shorter than second
+PASS minimum peak speed requirement
+PASS goal reached but conditions failed
+PASS completed immutable
+PASS contact episode deduplicated
+PASS brief gap no new collision
+PASS second collision and penalty
+PASS harsh episode counted
+PASS separate harsh episode
+PASS invalid step ignored
+PASS timeout failure
+PASS brake hold prerequisite
+PASS excess rollback
+PASS rollback not counted as reverse gear
+PASS reverse distance
+PASS yellow review no penalty
+PASS traffic penalty
+PASS abort result
+PASS abort idempotent
+  endpoint 0,-16.4233 yaw 0 time 7.90833 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual smooth run passes
+  endpoint 0,-29.4233 yaw 0 time 11.55 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual precise stop passes
+  endpoint 0,53.0486 yaw 0 time 6.88333 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual hill run passes
+  endpoint 7.0067,16.6655 yaw 8.44901e-05 time 12.5 score 100 contacts 0 rules 0 reverse 7.75475 rollback 0 route 0 outcome 1
+PASS actual parallel S-curve passes
+  endpoint 8.21862,-14.9958 yaw -1.57223 time 14.2417 score 100 contacts 0 rules 0 reverse 8.57885 rollback 0 route 0 outcome 1
+PASS actual perpendicular reverse bay passes
+  endpoint 1.75,76.5698 yaw 0 time 32.7167 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS actual city route passes both gates
+  endpoint 1.75,-11.9242 yaw 0 time 13.8 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual pedestrian lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,66.5756 yaw 0 time 15.6667 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual priority lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,-36.424 yaw 0 time 14.9083 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual right-priority lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,13.5784 yaw 0 time 20.3667 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual completion lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+PASS dynamic results history round trip
+PASS inconsistent dynamic completion rejected
+  endpoint 1.75,-11.9217 yaw 0 time 8.14167 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 1 outcome 2
+PASS early crossing fails exercise even without legal event
+PASS actual driving obstruction records pedestrian yield error
+PASS yield error reaches training score
+PASS actual driving obstruction records priority yield error
+PASS yield error reaches training score
+PASS actual driving obstruction records right yield error
+PASS yield error reaches training score
+PASS completed records appended
+PASS history round trip
+PASS history metric precision
+PASS inconsistent passed record rejected
+PASS running result rejected
+PASS bad version rejected
+PASS malformed history rejected
+PASS inconsistent score rejected
+PASS bounded history retains newest
+124 checks passed
+--- wheel_test ---
+34 checks passed
+--- world_test ---
+PASS spawn
+PASS forward collision
+PASS no penetration
+PASS escape reverse
+PASS reverse collision
+PASS side clearance
+PASS rotated body
+PASS ramp profile
+PASS uphill
+PASS downhill
+--- test ---
+PASS rest
+PASS acceleration
+PASS coasting
+PASS brake without reversal
+PASS reverse
+PASS turn
+PASS handbrake
+PASS invalid input
+PASS mass
+PASS hill rollback
+=== ubsan ===
+--- ambient_test ---
+PASS six vehicles and pedestrian
+PASS vehicles advance
+PASS pedestrian crosses
+PASS cross vehicle waits at red
+PASS cross vehicle proceeds
+PASS vehicles stop at second intersection
+PASS NPC stop lines crossed only on green
+PASS 150 seconds without overlaps or curb penetration
+PASS deterministic reset
+PASS player traffic collision
+PASS collision rolls back player
+PASS pedestrian approach warning
+PASS green but occupied junction stays closed
+PASS junction released on later green
+PASS downstream obstruction prevents junction entry
+PASS broad phase skips remote actors
+PASS STOP waits despite completed stop when exit blocked
+PASS STOP proceeds after exit clears
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS pedestrian has entered road
+PASS pedestrian forced to stop by stationary obstruction
+PASS pedestrian conflict not mislabeled priority
+PASS pedestrian passes without false violation
+PASS priority vehicle forced to slow or stop
+PASS priority conflict not mislabeled pedestrian
+PASS priority road vehicle proceeds after removal
+PASS waiting at STOP does not impede priority vehicle
+PASS old exercises have no actors
+PASS right vehicle actually impeded
+PASS right event distinct
+PASS waiting before equal crossing no error
+PASS completion obstruction measured only on green
+PASS late car clears after obstruction removed
+PASS waiting on green allows completion without error
+--- batch_test ---
+PASS identical center
+PASS touching counts
+PASS separated
+PASS rotated overlap
+PASS rotated separation
+PASS SAT symmetry
+PASS CPU mode
+PASS auto small batch
+PASS auto large parity or fallback
+PASS forced CUDA parity or fallback
+GPU SKIPPED: CUDA backend not compiled
+PASS fallback diagnostic
+PASS reuse buffers or fallback
+PASS empty batch
+PASS default/zero threshold
+PASS valid threshold bounds
+PASS invalid thresholds
+PASS manual auto threshold
+PASS batch counters
+PASS fallback accounting
+PASS empty batch counter
+PASS reset counters
+PASS large multi-chunk parity or fallback
+PASS small tail after large batch
+--- camera_test ---
+PASS driver left seat
+PASS forward
+PASS world position rotation/elevation
+PASS world heading
+PASS look left
+PASS look right
+PASS look up
+PASS monitor horizontal FOV
+PASS vertical FOV
+PASS wide aspect
+PASS mirror origins
+PASS mirror directions
+PASS reflected views
+PASS mirror angle setting
+PASS mirror rotates with car
+PASS mirror layout separation
+PASS mirror rectangle bounds
+PASS mirror rectangle bounds
+PASS mirror rectangle bounds
+PASS small viewport
+PASS wheel rotation
+PASS invalid settings
+PASS invalid wheel input
+PASS chase mode
+24 checks passed
+--- render_batch_test ---
+PASS column-major matrix intact
+PASS RGB intact
+PASS GPU attribute layout
+PASS driver pass
+PASS side mirror / chase
+PASS center mirror
+PASS clear all groups
+PASS reuse instance storage
+PASS group isolation
+--- traffic_test ---
+PASS catalog size
+PASS sign lookup
+PASS unknown sign
+PASS catalog metadata
+PASS duplicate metadata rejected
+PASS duplicate sign rejected
+PASS incomplete catalog rejected
+PASS zone greater than city rejected
+PASS editable zone limit used by monitor
+PASS editable zone limit changes sign geometry
+PASS UTF8 BOM and CRLF
+PASS city spawn clear
+PASS flat city
+PASS parking ramp retained
+PASS intersection open
+PASS cross road curb gap
+PASS city curb collision
+PASS second intersection open
+PASS end boundary
+PASS six stop gates
+PASS twelve placed signs
+PASS road marking geometry
+PASS city speed
+PASS inside speed zone
+PASS opposite direction speed zone
+PASS exit speed zone
+PASS entry speed zone at vehicle center
+PASS all red initial
+PASS red yellow forbidden
+PASS green
+PASS yellow review
+PASS all-red changeover
+PASS cross green
+PASS periodic
+PASS no simultaneous permissive directions
+PASS nonfinite phase
+PASS exact speed limit
+PASS speeding recorded
+PASS speed episode deduplicated
+PASS new speeding episode
+PASS reset
+PASS main red crossing
+PASS red event deduplicated
+PASS red crossing after reapproach
+PASS red yellow crossing
+PASS green crossing permitted
+PASS yellow separate review
+PASS cross road red
+PASS cross road green
+PASS opposite direction gate
+PASS STOP missed
+PASS STOP obeyed
+PASS stop too far not counted
+PASS creeping not counted as stop
+PASS touching line is not crossing
+PASS stop at the edge then proceed
+PASS opposite STOP gate
+PASS off-gate outside lane
+PASS invalid steps ignored
+PASS bounded log retains counters
+PASS integrated route reaches boundary safely
+PASS integrated route logs actual vehicle violations
+PASS fixed-step traffic clock
+PASS pedestrian yield episode recorded once
+PASS priority evidence independent; brief gap deduplicated
+PASS new yield episodes after clear interval
+PASS rule references
+PASS reset clears yield latches
+PASS equal crossing open
+PASS curb retained outside equal crossing
+PASS equal crossing has no priority controls
+PASS new conflicts independently latched
+PASS new conflicts can recur after clearance
+PASS new rule references
+PASS legal entry not penalized on red exit
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+83 checks passed
+--- training_test ---
+PASS ten exercises
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS unknown exercise id
+PASS parallel body not fully within bounds
+PASS goal center distance
+PASS moving not stationary
+PASS hold shorter than second
+PASS minimum peak speed requirement
+PASS goal reached but conditions failed
+PASS completed immutable
+PASS contact episode deduplicated
+PASS brief gap no new collision
+PASS second collision and penalty
+PASS harsh episode counted
+PASS separate harsh episode
+PASS invalid step ignored
+PASS timeout failure
+PASS brake hold prerequisite
+PASS excess rollback
+PASS rollback not counted as reverse gear
+PASS reverse distance
+PASS yellow review no penalty
+PASS traffic penalty
+PASS abort result
+PASS abort idempotent
+  endpoint 0,-16.4233 yaw 0 time 7.90833 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual smooth run passes
+  endpoint 0,-29.4233 yaw 0 time 11.55 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual precise stop passes
+  endpoint 0,53.0486 yaw 0 time 6.88333 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual hill run passes
+  endpoint 7.0067,16.6655 yaw 8.44901e-05 time 12.5 score 100 contacts 0 rules 0 reverse 7.75475 rollback 0 route 0 outcome 1
+PASS actual parallel S-curve passes
+  endpoint 8.21862,-14.9958 yaw -1.57223 time 14.2417 score 100 contacts 0 rules 0 reverse 8.57885 rollback 0 route 0 outcome 1
+PASS actual perpendicular reverse bay passes
+  endpoint 1.75,76.5698 yaw 0 time 32.7167 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS actual city route passes both gates
+  endpoint 1.75,-11.9242 yaw 0 time 13.8 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual pedestrian lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,66.5756 yaw 0 time 15.6667 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual priority lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,-36.424 yaw 0 time 14.9083 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual right-priority lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,13.5784 yaw 0 time 20.3667 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual completion lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+PASS dynamic results history round trip
+PASS inconsistent dynamic completion rejected
+  endpoint 1.75,-11.9217 yaw 0 time 8.14167 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 1 outcome 2
+PASS early crossing fails exercise even without legal event
+PASS actual driving obstruction records pedestrian yield error
+PASS yield error reaches training score
+PASS actual driving obstruction records priority yield error
+PASS yield error reaches training score
+PASS actual driving obstruction records right yield error
+PASS yield error reaches training score
+PASS completed records appended
+PASS history round trip
+PASS history metric precision
+PASS inconsistent passed record rejected
+PASS running result rejected
+PASS bad version rejected
+PASS malformed history rejected
+PASS inconsistent score rejected
+PASS bounded history retains newest
+124 checks passed
+--- wheel_test ---
+34 checks passed
+--- world_test ---
+PASS spawn
+PASS forward collision
+PASS no penetration
+PASS escape reverse
+PASS reverse collision
+PASS side clearance
+PASS rotated body
+PASS ramp profile
+PASS uphill
+PASS downhill
+--- test ---
+PASS rest
+PASS acceleration
+PASS coasting
+PASS brake without reversal
+PASS reverse
+PASS turn
+PASS handbrake
+PASS invalid input
+PASS mass
+PASS hill rollback
+=== asan ===
+--- ambient_test ---
+PASS six vehicles and pedestrian
+PASS vehicles advance
+PASS pedestrian crosses
+PASS cross vehicle waits at red
+PASS cross vehicle proceeds
+PASS vehicles stop at second intersection
+PASS NPC stop lines crossed only on green
+PASS 150 seconds without overlaps or curb penetration
+PASS deterministic reset
+PASS player traffic collision
+PASS collision rolls back player
+PASS pedestrian approach warning
+PASS green but occupied junction stays closed
+PASS junction released on later green
+PASS downstream obstruction prevents junction entry
+PASS broad phase skips remote actors
+PASS STOP waits despite completed stop when exit blocked
+PASS STOP proceeds after exit clears
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS isolated scenario reset
+PASS pedestrian has entered road
+PASS pedestrian forced to stop by stationary obstruction
+PASS pedestrian conflict not mislabeled priority
+PASS pedestrian passes without false violation
+PASS priority vehicle forced to slow or stop
+PASS priority conflict not mislabeled pedestrian
+PASS priority road vehicle proceeds after removal
+PASS waiting at STOP does not impede priority vehicle
+PASS old exercises have no actors
+PASS right vehicle actually impeded
+PASS right event distinct
+PASS waiting before equal crossing no error
+PASS completion obstruction measured only on green
+PASS late car clears after obstruction removed
+PASS waiting on green allows completion without error
+--- batch_test ---
+PASS identical center
+PASS touching counts
+PASS separated
+PASS rotated overlap
+PASS rotated separation
+PASS SAT symmetry
+PASS CPU mode
+PASS auto small batch
+PASS auto large parity or fallback
+PASS forced CUDA parity or fallback
+GPU SKIPPED: CUDA backend not compiled
+PASS fallback diagnostic
+PASS reuse buffers or fallback
+PASS empty batch
+PASS default/zero threshold
+PASS valid threshold bounds
+PASS invalid thresholds
+PASS manual auto threshold
+PASS batch counters
+PASS fallback accounting
+PASS empty batch counter
+PASS reset counters
+PASS large multi-chunk parity or fallback
+PASS small tail after large batch
+--- camera_test ---
+PASS driver left seat
+PASS forward
+PASS world position rotation/elevation
+PASS world heading
+PASS look left
+PASS look right
+PASS look up
+PASS monitor horizontal FOV
+PASS vertical FOV
+PASS wide aspect
+PASS mirror origins
+PASS mirror directions
+PASS reflected views
+PASS mirror angle setting
+PASS mirror rotates with car
+PASS mirror layout separation
+PASS mirror rectangle bounds
+PASS mirror rectangle bounds
+PASS mirror rectangle bounds
+PASS small viewport
+PASS wheel rotation
+PASS invalid settings
+PASS invalid wheel input
+PASS chase mode
+24 checks passed
+--- render_batch_test ---
+PASS column-major matrix intact
+PASS RGB intact
+PASS GPU attribute layout
+PASS driver pass
+PASS side mirror / chase
+PASS center mirror
+PASS clear all groups
+PASS reuse instance storage
+PASS group isolation
+--- traffic_test ---
+PASS catalog size
+PASS sign lookup
+PASS unknown sign
+PASS catalog metadata
+PASS duplicate metadata rejected
+PASS duplicate sign rejected
+PASS incomplete catalog rejected
+PASS zone greater than city rejected
+PASS editable zone limit used by monitor
+PASS editable zone limit changes sign geometry
+PASS UTF8 BOM and CRLF
+PASS city spawn clear
+PASS flat city
+PASS parking ramp retained
+PASS intersection open
+PASS cross road curb gap
+PASS city curb collision
+PASS second intersection open
+PASS end boundary
+PASS six stop gates
+PASS twelve placed signs
+PASS road marking geometry
+PASS city speed
+PASS inside speed zone
+PASS opposite direction speed zone
+PASS exit speed zone
+PASS entry speed zone at vehicle center
+PASS all red initial
+PASS red yellow forbidden
+PASS green
+PASS yellow review
+PASS all-red changeover
+PASS cross green
+PASS periodic
+PASS no simultaneous permissive directions
+PASS nonfinite phase
+PASS exact speed limit
+PASS speeding recorded
+PASS speed episode deduplicated
+PASS new speeding episode
+PASS reset
+PASS main red crossing
+PASS red event deduplicated
+PASS red crossing after reapproach
+PASS red yellow crossing
+PASS green crossing permitted
+PASS yellow separate review
+PASS cross road red
+PASS cross road green
+PASS opposite direction gate
+PASS STOP missed
+PASS STOP obeyed
+PASS stop too far not counted
+PASS creeping not counted as stop
+PASS touching line is not crossing
+PASS stop at the edge then proceed
+PASS opposite STOP gate
+PASS off-gate outside lane
+PASS invalid steps ignored
+PASS bounded log retains counters
+PASS integrated route reaches boundary safely
+PASS integrated route logs actual vehicle violations
+PASS fixed-step traffic clock
+PASS pedestrian yield episode recorded once
+PASS priority evidence independent; brief gap deduplicated
+PASS new yield episodes after clear interval
+PASS rule references
+PASS reset clears yield latches
+PASS equal crossing open
+PASS curb retained outside equal crossing
+PASS equal crossing has no priority controls
+PASS new conflicts independently latched
+PASS new conflicts can recur after clearance
+PASS new rule references
+PASS legal entry not penalized on red exit
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+PASS sign mesh vertices
+83 checks passed
+--- training_test ---
+PASS ten exercises
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS stable definition lookup
+PASS collision-free spawn
+PASS collision-free goal
+PASS whole-body goal fits
+PASS heading requirement
+PASS body outside box
+PASS unknown exercise id
+PASS parallel body not fully within bounds
+PASS goal center distance
+PASS moving not stationary
+PASS hold shorter than second
+PASS minimum peak speed requirement
+PASS goal reached but conditions failed
+PASS completed immutable
+PASS contact episode deduplicated
+PASS brief gap no new collision
+PASS second collision and penalty
+PASS harsh episode counted
+PASS separate harsh episode
+PASS invalid step ignored
+PASS timeout failure
+PASS brake hold prerequisite
+PASS excess rollback
+PASS rollback not counted as reverse gear
+PASS reverse distance
+PASS yellow review no penalty
+PASS traffic penalty
+PASS abort result
+PASS abort idempotent
+  endpoint 0,-16.4233 yaw 0 time 7.90833 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual smooth run passes
+  endpoint 0,-29.4233 yaw 0 time 11.55 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual precise stop passes
+  endpoint 0,53.0486 yaw 0 time 6.88333 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 0 outcome 1
+PASS actual hill run passes
+  endpoint 7.0067,16.6655 yaw 8.44901e-05 time 12.5 score 100 contacts 0 rules 0 reverse 7.75475 rollback 0 route 0 outcome 1
+PASS actual parallel S-curve passes
+  endpoint 8.21862,-14.9958 yaw -1.57223 time 14.2417 score 100 contacts 0 rules 0 reverse 8.57885 rollback 0 route 0 outcome 1
+PASS actual perpendicular reverse bay passes
+  endpoint 1.75,76.5698 yaw 0 time 32.7167 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS actual city route passes both gates
+  endpoint 1.75,-11.9242 yaw 0 time 13.8 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual pedestrian lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,66.5756 yaw 0 time 15.6667 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual priority lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,-36.424 yaw 0 time 14.9083 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual right-priority lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+  endpoint 1.75,13.5784 yaw 0 time 20.3667 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 2 outcome 1
+PASS stopped during encounter before line
+PASS actual completion lesson passes
+PASS no violations or contacts
+PASS goal without encounter not accepted
+PASS dynamic results history round trip
+PASS inconsistent dynamic completion rejected
+  endpoint 1.75,-11.9217 yaw 0 time 8.14167 score 100 contacts 0 rules 0 reverse 0 rollback 0 route 1 outcome 2
+PASS early crossing fails exercise even without legal event
+PASS actual driving obstruction records pedestrian yield error
+PASS yield error reaches training score
+PASS actual driving obstruction records priority yield error
+PASS yield error reaches training score
+PASS actual driving obstruction records right yield error
+PASS yield error reaches training score
+PASS completed records appended
+PASS history round trip
+PASS history metric precision
+PASS inconsistent passed record rejected
+PASS running result rejected
+PASS bad version rejected
+PASS malformed history rejected
+PASS inconsistent score rejected
+PASS bounded history retains newest
+124 checks passed
+--- wheel_test ---
+34 checks passed
+--- world_test ---
+PASS spawn
+PASS forward collision
+PASS no penetration
+PASS escape reverse
+PASS reverse collision
+PASS side clearance
+PASS rotated body
+PASS ramp profile
+PASS uphill
+PASS downhill
+--- test ---
+PASS rest
+PASS acceleration
+PASS coasting
+PASS brake without reversal
+PASS reverse
+PASS turn
+PASS handbrake
+PASS invalid input
+PASS mass
+PASS hill rollback
+
+=== independent real Mesa graphics smoke; 3 checks per context ===
+OpenGL 3.3 (Core Profile) Mesa 25.0.7-2+deb13u1 ; renderer llvmpipe (LLVM 19.1.7, 256 bits)
+PASS instanced matrices and RGB
+PASS reflected VP
+PASS static geometry
+OpenGL OpenGL ES 3.0 Mesa 25.0.7-2+deb13u1 ; renderer llvmpipe (LLVM 19.1.7, 256 bits)
+PASS instanced matrices and RGB
+PASS reflected VP
+PASS static geometry
+
+=== additional default Mesa contexts ===
+OpenGL 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 ; renderer llvmpipe (LLVM 19.1.7, 256 bits)
+PASS instanced matrices and RGB
+PASS reflected VP
+PASS static geometry
+OpenGL OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1 ; renderer llvmpipe (LLVM 19.1.7, 256 bits)
+PASS instanced matrices and RGB
+PASS reflected VP
+PASS static geometry
+
+=== CPU traffic benchmark (0.9.0) ===
+ticks_per_run,median_us_tick,min_us_tick,max_us_tick,checksum
+21600,0.907,0.816,1.176,633.150
+=== CPU batch benchmark (0.9.0) ===
+queries,cpu_median_us,cpu_p95_us,cuda_median_us,cuda_p95_us,speedup,status
+32,0.283,0.427,,,,cpu_only
+128,1.095,4.599,,,,cpu_only
+256,2.343,3.914,,,,cpu_only
+512,4.576,8.841,,,,cpu_only
+1024,8.777,24.078,,,,cpu_only
+2048,17.794,86.424,,,,cpu_only
+4096,41.749,74.064,,,,cpu_only
+16384,293.843,498.358,,,,cpu_only
+65536,1403.672,2640.840,,,,cpu_only
+262144,6103.810,7882.917,,,,cpu_only
+524288,11295.868,13670.863,,,,cpu_only
+CMake presets parsed as JSON, workflow parsed as YAML, Bash build script syntax passed. CI, Qt integration, deployment and PowerShell not executed.

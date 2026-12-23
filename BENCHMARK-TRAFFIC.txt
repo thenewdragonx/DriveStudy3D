@@ -1,0 +1,6 @@
+0.8.0
+ticks_per_run,median_us_tick,min_us_tick,max_us_tick,checksum
+21600,1.424,1.375,1.581,633.150
+0.8.1
+ticks_per_run,median_us_tick,min_us_tick,max_us_tick,checksum
+21600,0.597,0.584,0.798,633.150

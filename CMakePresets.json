@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "cmakeMinimumRequired": {"major": 3, "minor": 20, "patch": 0},
+  "configurePresets": [
+    {"name":"core-release","generator":"Ninja","binaryDir":"${sourceDir}/build/core","cacheVariables":{"BUILD_GUI":"OFF","ENABLE_CUDA":"OFF","CMAKE_BUILD_TYPE":"Release"}},
+    {"name":"desktop-cpu","generator":"Ninja","binaryDir":"${sourceDir}/build/cpu","cacheVariables":{"BUILD_GUI":"ON","ENABLE_CUDA":"OFF","CMAKE_BUILD_TYPE":"Release"}},
+    {"name":"desktop-cuda","generator":"Ninja","binaryDir":"${sourceDir}/build/cuda","cacheVariables":{"BUILD_GUI":"ON","ENABLE_CUDA":"ON","REQUIRE_CUDA":"ON","CMAKE_BUILD_TYPE":"Release","CMAKE_CUDA_ARCHITECTURES":"75;86"}}
+  ],
+  "buildPresets":[
+    {"name":"core-release","configurePreset":"core-release"},
+    {"name":"desktop-cpu","configurePreset":"desktop-cpu"},
+    {"name":"desktop-cuda","configurePreset":"desktop-cuda"}
+  ],
+  "testPresets":[
+    {"name":"core-release","configurePreset":"core-release","output":{"outputOnFailure":true}},
+    {"name":"desktop-cpu","configurePreset":"desktop-cpu","output":{"outputOnFailure":true}},
+    {"name":"desktop-cuda","configurePreset":"desktop-cuda","output":{"outputOnFailure":true}}
+  ]
+}

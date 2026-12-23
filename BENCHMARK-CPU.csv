@@ -1,0 +1,12 @@
+queries,cpu_median_us,cpu_p95_us,cuda_median_us,cuda_p95_us,speedup,status
+32,0.279,0.280,,,,gpu_unavailable
+128,1.082,1.083,,,,gpu_unavailable
+256,2.232,2.256,,,,gpu_unavailable
+512,4.379,6.161,,,,gpu_unavailable
+1024,8.829,11.348,,,,gpu_unavailable
+2048,17.845,30.616,,,,gpu_unavailable
+4096,35.734,72.252,,,,gpu_unavailable
+16384,146.975,184.125,,,,gpu_unavailable
+65536,1451.451,1676.852,,,,gpu_unavailable
+262144,6103.348,6495.769,,,,gpu_unavailable
+524288,12232.462,12615.160,,,,gpu_unavailable
