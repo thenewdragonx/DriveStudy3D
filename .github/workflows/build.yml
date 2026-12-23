@@ -1,0 +1,66 @@
+name: DriveStudy3D desktop
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      qt_version:
+        description: Qt 6.11 patch release
+        default: "6.11.2"
+        required: true
+        type: string
+permissions:
+  contents: read
+env:
+  QT_VERSION: ${{ inputs.qt_version || '6.11.2' }}
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mesa, X11 and Qt dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build xvfb xauth libgl1-mesa-dev libegl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0
+          python -m pip install --upgrade aqtinstall
+          aqt install-qt linux desktop "$QT_VERSION" linux_gcc_64 -O "$RUNNER_TEMP/qt"
+          echo "QT_ROOT=$RUNNER_TEMP/qt/$QT_VERSION/gcc_64" >> "$GITHUB_ENV"
+      - name: Build Qt and CPU core
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$QT_ROOT" -DENABLE_CUDA=OFF -DENABLE_GUI_SMOKE_TEST=ON
+          cmake --build build --parallel
+      - name: CTest and real Qt OpenGL smoke with Mesa
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          QT_QPA_PLATFORM: xcb
+        run: xvfb-run -a -s "-screen 0 1280x900x24" ctest --test-dir build --output-on-failure
+      - name: Raw EGL shader test
+        run: python tests/gl_headless.py ./build/render_batch_tests
+      - name: Install
+        run: cmake --install build --prefix "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64-qt-runtime-required
+          path: dist
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Qt
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade aqtinstall
+          aqt install-qt windows desktop $env:QT_VERSION win64_msvc2022_64 -O "$env:RUNNER_TEMP/qt"
+      - name: MSVC build, CTest and deployment
+        shell: pwsh
+        run: .\scripts\build-windows.ps1 -QtRoot "$env:RUNNER_TEMP/qt/$env:QT_VERSION/msvc2022_64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-cpu
+          path: dist/windows-cpu
